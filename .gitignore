@@ -1,0 +1,20 @@
+# Visual Studio temporary files
+.vs/
+*.vsidx
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+
+# Build directories
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ipch/
+
+# Compiled files
+*.obj
+*.pdb
+*.ilk
+*.tlog
