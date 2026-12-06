@@ -4,6 +4,7 @@
 #include "agents/agent.h"
 #include "agents/RandomAgent.h"
 #include "agents/minimax/ExpectimaxAgent.h"
+#include "agents/GreedyAgent.h"
 
 using namespace std;
 
@@ -47,6 +48,7 @@ int main() {
             case '1' : mode = 1; break;
             case '2' : mode = 2; break;
             case '3' : mode = 3; break;
+            case '4': mode = 4; break;
         }
 
         if (mode >= 1 && mode <= 4) {
@@ -110,7 +112,7 @@ int main() {
         agent = new ExpectimaxAgent(2);
     }
     else if (mode == 4) {
-        // agent = new GreedyAgent();
+        agent = new GreedyAgent();
 	}
 
     while (!game.lossState()) {

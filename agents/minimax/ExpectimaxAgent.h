@@ -13,6 +13,10 @@ class ExpectimaxAgent : public Agent {
 
         void makeMove(Board& board) override;
 
+        void setSearchDepth(int depth) {
+            searchDepth = std::max(1, depth);
+		}
+
     private:
         Heuristic heuristic;
         int searchDepth;
