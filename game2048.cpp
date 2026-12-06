@@ -3,6 +3,7 @@
 #include "game/board.h"
 #include "agents/agent.h"
 #include "agents/RandomAgent.h"
+#include "agents/minimax/ExpectimaxAgent.h"
 
 using namespace std;
 
@@ -37,11 +38,11 @@ int main() {
         cout << "Select a mode to play:\n";
         cout << "1. Normal Mode\n";
         cout << "2. Random AI\n";
-        cout << "3. Greedy AI\n";
-        cout << "4. Minimax AI\n";
+        cout << "3. Expectimax AI\n";
+        cout << "4. Greedy AI\n";
 
         int key = _getch();
-        
+
         switch (key) {
             case '1' : mode = 1; break;
             case '2' : mode = 2; break;
@@ -51,7 +52,7 @@ int main() {
         if (mode >= 1 && mode <= 4) {
             break;
 		}
-		
+
     }
 
     if (mode == 1) {
@@ -101,14 +102,15 @@ int main() {
     }
 
     Agent* agent = nullptr;
+
     if (mode == 2) {
         agent = new RandomAgent();
     }
     else if (mode == 3) {
-        // agent = new GreedyAgent();
+        agent = new ExpectimaxAgent(2);
     }
     else if (mode == 4) {
-        // agent = new MinimaxAgent();
+        // agent = new GreedyAgent();
 	}
 
     while (!game.lossState()) {
@@ -116,7 +118,7 @@ int main() {
         system("cls");
 
         cout << "2048 - C++ Edition\n";
-		cout << "Mode: " << (mode == 2 ? "Random AI" : mode == 3 ? "Greedy AI" : "Minimax AI") << "\n";
+		cout << "Mode: " << (mode == 2 ? "Random AI" : mode == 3 ? "Expectimax AI" : "Greedy AI") << "\n";
 
         printBoard(game);
 
@@ -135,7 +137,7 @@ int main() {
     }
     return 0;
 
-    
+
 
     return 0;
 }

@@ -18,3 +18,8 @@ ipch/
 *.pdb
 *.ilk
 *.tlog
+game2048.exe
+game2048.o
+board.o
+ExpectimaxAgent.o
+Heuristic.o
