@@ -29,6 +29,134 @@ void printBoard(Board& board) {
     }
 }
 
+void testing() {
+    int averageScore = 0;
+    int maxScore = 0;
+    vector<int> largestTile;
+    int averageMoves = 0;
+
+    for (int i = 0; i < 100; ++i) {
+        Board game;
+        RandomAgent agent;
+        while (!game.lossState()) {
+            agent.makeMove(game);
+        }
+
+        averageScore += game.getScore();
+        maxScore = std::max(maxScore, game.getScore());
+        largestTile.push_back(game.largestTile());
+        averageMoves += game.getMoves();
+    }
+    averageScore /= 100;
+    averageMoves /= 100;
+    int averageLargestTile = std::accumulate(largestTile.begin(), largestTile.end(), 0) / largestTile.size();
+    int maxTile = 0;
+    for (int tile : largestTile) {
+        if (tile > maxTile) {
+            maxTile = tile;
+        }
+	}
+    float successRate = 0;
+    for (int tile : largestTile) {
+        if (tile >= 2048) {
+            successRate += 1;
+        }
+    }
+    successRate /= 100.0f;
+
+    cout << "\n--- Random Test Summary ---\n";
+    cout << "Average Score: " << averageScore << "\n";
+    cout << "Max Score: " << maxScore << "\n";
+    cout << "Average Moves: " << averageMoves << "\n";
+    cout << "Average Largest Tile: " << averageLargestTile << "\n";
+    cout << "Largest Tile Achieved: " << maxTile << "\n";
+    cout << "Success Rate (2048 or higher): " << successRate * 100 << "%\n";
+
+    averageScore = 0;
+    maxScore = 0;
+    largestTile.clear();
+    averageMoves = 0;
+
+    for (int i = 0; i < 100; ++i) {
+        Board game;
+        GreedyAgent agent;
+        while (!game.lossState()) {
+            agent.makeMove(game);
+        }
+
+        averageScore += game.getScore();
+        maxScore = std::max(maxScore, game.getScore());
+        largestTile.push_back(game.largestTile());
+        averageMoves += game.getMoves();
+    }
+    averageScore /= 100;
+    averageMoves /= 100;
+    averageLargestTile = std::accumulate(largestTile.begin(), largestTile.end(), 0) / largestTile.size();
+    maxTile = 0;
+    for (int tile : largestTile) {
+        if (tile > maxTile) {
+            maxTile = tile;
+        }
+    }
+    successRate = 0;
+    for (int tile : largestTile) {
+        if (tile >= 2048) {
+            successRate += 1;
+        }
+    }
+    successRate /= 100.0f;
+
+    cout << "\n--- Greedy Test Summary ---\n";
+    cout << "Average Score: " << averageScore << "\n";
+    cout << "Max Score: " << maxScore << "\n";
+    cout << "Average Moves: " << averageMoves << "\n";
+    cout << "Average Largest Tile: " << averageLargestTile << "\n";
+    cout << "Largest Tile Achieved: " << maxTile << "\n";
+    cout << "Success Rate (2048 or higher): " << successRate * 100 << "%\n";
+
+    averageScore = 0;
+    maxScore = 0;
+    largestTile.clear();
+    averageMoves = 0;
+
+    for (int i = 0; i < 100; ++i) {
+        Board game;
+        ExpectimaxAgent agent(2);
+        while (!game.lossState()) {
+            agent.makeMove(game);
+        }
+
+        averageScore += game.getScore();
+        maxScore = std::max(maxScore, game.getScore());
+        largestTile.push_back(game.largestTile());
+        averageMoves += game.getMoves();
+    }
+    averageScore /= 100;
+    averageMoves /= 100;
+    averageLargestTile = std::accumulate(largestTile.begin(), largestTile.end(), 0) / largestTile.size();
+    maxTile = 0;
+    for (int tile : largestTile) {
+        if (tile > maxTile) {
+            maxTile = tile;
+        }
+    }
+    successRate = 0;
+    for (int tile : largestTile) {
+        if (tile >= 2048) {
+            successRate += 1;
+        }
+	}
+	successRate /= 100.0f;
+
+    cout << "\n--- Expectimax Test Summary ---\n";
+    cout << "Average Score: " << averageScore << "\n";
+    cout << "Max Score: " << maxScore << "\n";
+    cout << "Average Moves: " << averageMoves << "\n";
+    cout << "Average Largest Tile: " << averageLargestTile << "\n";
+    cout << "Largest Tile Achieved: " << maxTile << "\n";
+    cout << "Success Rate (2048 or higher): " << successRate * 100 << "%\n";
+}
+
 int main() {
     Board game;
 
@@ -49,9 +177,10 @@ int main() {
             case '2' : mode = 2; break;
             case '3' : mode = 3; break;
             case '4': mode = 4; break;
+            case '5': mode = 5; break;
         }
 
-        if (mode >= 1 && mode <= 4) {
+        if (mode >= 1 && mode <= 5) {
             break;
 		}
 
@@ -114,6 +243,10 @@ int main() {
     else if (mode == 4) {
         agent = new GreedyAgent();
 	}
+    else if (mode == 5) {
+        testing();
+		return 0;
+    }
 
     while (!game.lossState()) {
         // Clear the terminal

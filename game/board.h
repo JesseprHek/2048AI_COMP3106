@@ -17,6 +17,7 @@ public:
     int getScore() const { return score; }
     int getMoves() const { return moves; }
     void seed(unsigned int value) { rng.seed(value); }
+	int largestTile();
 
 private:
     std::vector<std::vector<int>> state;

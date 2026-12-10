@@ -120,3 +120,13 @@ bool Board::lossState() const {
         state == simMove("left") &&
         state == simMove("right");
 }
+
+int Board::largestTile() {
+    int largest = 0;
+    for (const auto& row : state) {
+        for (int tile : row) {
+            largest = std::max(largest, tile);
+        }
+    }
+    return largest;
+}
